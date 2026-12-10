@@ -50,7 +50,7 @@ const DesktopCursorGlow = () => {
       className="pointer-events-none fixed left-0 top-0 z-30 h-[360px] w-[360px] rounded-full opacity-50 blur-3xl transition-opacity duration-300"
       style={{
         background:
-          'radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(139, 92, 246, 0.06) 45%, transparent 72%)',
+          'radial-gradient(circle, rgba(180, 247, 46, 0.09) 0%, rgba(34, 197, 94, 0.04) 45%, transparent 72%)',
       }}
     />
   );

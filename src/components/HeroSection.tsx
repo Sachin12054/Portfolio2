@@ -1,222 +1,122 @@
-import React, { Suspense, useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   ChevronDown,
   Github,
   Linkedin,
   Mail,
+  Send,
+  Terminal,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import ErrorBoundary from '@/components/ErrorBoundary';
+import NetworkBackground from '@/components/NetworkBackground';
 import ResumeButton from '@/components/ResumeButton';
-import HeroVisualFallback from '@/components/hero/HeroVisualFallback';
 import { profile } from '@/data/profile';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const HeroCanvas3D = React.lazy(() => import('@/components/hero/HeroCanvas3D'));
-
-function hasWebGLSupport(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
-    );
-  } catch {
-    return false;
-  }
-}
-
-interface RevealLineProps {
-  text: string;
-  baseDelay: number;
-  className?: string;
-  perCharGradient?: boolean;
-}
-
-const CharacterRevealLine = ({
-  text,
-  baseDelay,
-  className = '',
-  perCharGradient = false,
-}: RevealLineProps) => {
-  const chars = Array.from(text);
-
-  return (
-    <span
-      className="block whitespace-nowrap overflow-hidden py-1"
-      aria-hidden="true"
-    >
-      {chars.map((char, index) => {
-        const ratio =
-          chars.length > 1 ? Math.round((index / (chars.length - 1)) * 100) : 0;
-
-        return (
-          <span
-            key={`${text}-${index}`}
-            className="inline-block overflow-hidden align-bottom"
-          >
-            <motion.span
-              initial={{ y: '108%', opacity: 0 }}
-              animate={{ y: '0%', opacity: 1 }}
-              transition={{
-                duration: 0.55,
-                delay: baseDelay + index * 0.028,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              style={
-                perCharGradient
-                  ? {
-                      backgroundImage:
-                        'linear-gradient(105deg, #F8FAFC 0%, #7DD3FC 30%, #38BDF8 55%, #A78BFA 82%, #22D3EE 100%)',
-                      backgroundSize: `${chars.length * 100}% 100%`,
-                      backgroundPosition: `${ratio}% 50%`,
-                    }
-                  : undefined
-              }
-              className={`inline-block will-change-transform ${
-                char === ' ' ? 'w-[0.26em]' : ''
-              } ${
-                perCharGradient ? 'bg-clip-text text-transparent' : ''
-              } ${className}`}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </motion.span>
-          </span>
-        );
-      })}
-    </span>
-  );
-};
-
 const HeroSection = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const visualWrapRef = useRef<HTMLDivElement>(null);
-  const [enable3D, setEnable3D] = useState(false);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (!reducedMotion && hasWebGLSupport()) {
-      setEnable3D(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (reducedMotion || !sectionRef.current || !visualWrapRef.current) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.to(visualWrapRef.current, {
-        y: 36,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#070910] pb-16 pt-28 sm:pb-20 sm:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#050705] pb-16 pt-28 sm:pb-20 sm:pt-32"
     >
-      {/* Subtle Ambient Background & Typography Lighting */}
-      <div className="pointer-events-none absolute inset-0 subtle-grid-bg opacity-40" />
-      <div className="pointer-events-none absolute -left-24 top-16 h-[420px] w-[420px] animate-mesh-shift rounded-full bg-sky-500/14 blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-10 right-[8%] h-96 w-96 animate-mesh-shift rounded-full bg-violet-500/12 blur-[140px]" />
+      {/* Background Subtle Grid & Ambient Green Lighting */}
+      <div className="pointer-events-none absolute inset-0 subtle-grid-bg opacity-65" />
+      <div className="pointer-events-none absolute -left-24 top-16 h-[420px] w-[420px] animate-ambient-drift rounded-full bg-[#B4F72E]/[0.07] blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-10 right-[10%] h-96 w-96 animate-ambient-drift rounded-full bg-emerald-500/[0.06] blur-[140px]" />
+
+      {/* Interactive Connected-Node Network Behind Typography */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <NetworkBackground />
+      </div>
+
+      {/* Readability Vignette Behind Main Typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_72%_62%_at_32%_50%,rgba(5,7,5,0.88)_0%,rgba(5,7,5,0.38)_70%,transparent_100%)]"
+      />
 
       <div className="container relative z-20 mx-auto px-4 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Monumental Name & Brand Identity */}
-          <div className="relative z-20 lg:col-span-7">
-            {/* Subtle backlit glow behind name typography */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-10 top-4 -z-10 h-56 w-[90%] rounded-full bg-gradient-to-r from-sky-500/15 via-cyan-400/10 to-violet-500/15 blur-3xl"
-            />
-
-            {/* Monumental Two-Line Name */}
-            <h1
-              aria-label={profile.upperName}
-              className="font-display text-[2.6rem] font-extrabold uppercase leading-[0.94] tracking-[-0.035em] sm:text-6xl md:text-7xl lg:text-[4.35rem] xl:text-[5.25rem]"
-            >
-              <CharacterRevealLine
-                text={profile.heroNameLine1}
-                baseDelay={0.05}
-                className="text-slate-50 drop-shadow-[0_6px_32px_rgba(248,250,252,0.12)]"
-              />
-              <CharacterRevealLine
-                text={profile.heroNameLine2}
-                baseDelay={0.22}
-                perCharGradient
-                className="drop-shadow-[0_6px_32px_rgba(56,189,248,0.18)]"
-              />
-            </h1>
-
-            {/* Role Identity Line */}
+        <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Dominant Personal Brand Identity */}
+          <div className="lg:col-span-8">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 flex items-center gap-3"
+              transition={{ duration: 0.45 }}
+              className="mb-5 flex flex-wrap items-center gap-3"
             >
-              <span
-                aria-hidden="true"
-                className="h-[2px] w-8 shrink-0 rounded-full bg-gradient-to-r from-sky-400 to-violet-400"
-              />
-              <p className="font-mono text-xs font-semibold tracking-wider text-sky-300 sm:text-sm">
+              <span className="section-eyebrow">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B4F72E]" />
                 {profile.identity}
-              </p>
+              </span>
+              <span className="font-mono text-xs text-zinc-400">
+                {profile.availability}
+              </span>
             </motion.div>
 
-            {/* Professional Tagline */}
+            {/* Expressive Multi-Line Name Typography */}
+            <h1
+              aria-label={profile.upperName}
+              className="font-display text-[2.95rem] font-bold uppercase leading-[0.9] tracking-[-0.04em] sm:text-[4.4rem] md:text-[5.4rem] lg:text-[5.7rem] xl:text-[6.7rem]"
+            >
+              <span className="block overflow-hidden py-1" aria-hidden="true">
+                <motion.span
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="inline-block text-zinc-50"
+                >
+                  {profile.heroLine1}
+                </motion.span>
+              </span>
+
+              <span className="block overflow-hidden py-1" aria-hidden="true">
+                <motion.span
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="inline-flex flex-wrap items-baseline gap-x-4 sm:gap-x-6"
+                >
+                  <span className="italic text-[#B4F72E] drop-shadow-[0_0_28px_rgba(180,247,46,0.22)]">
+                    {profile.heroLine2Italic}
+                  </span>
+                  <span className="text-outline-lime transition-colors duration-300 hover:text-[#B4F72E]">
+                    {profile.heroLine2Outline}
+                  </span>
+                </motion.span>
+              </span>
+            </h1>
+
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-display text-xl font-semibold tracking-tight text-slate-100 sm:text-2xl"
+              transition={{ duration: 0.5, delay: 0.36 }}
+              className="mt-6 font-display text-lg font-medium text-zinc-100 sm:text-2xl"
             >
               {profile.tagline}
             </motion.p>
 
-            {/* Concise Introduction */}
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg"
+              transition={{ duration: 0.5, delay: 0.46 }}
+              className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
             >
               {profile.heroIntro}
             </motion.p>
 
-            {/* Primary CTAs */}
+            {/* Action Buttons: Explore Projects, Download Resume, Contact Me */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.82, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: 0.56 }}
               className="mt-8 flex flex-wrap items-center gap-3.5"
             >
               <Button
                 asChild
                 size="lg"
-                className="group rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-6 font-semibold text-slate-950 shadow-glow-sky transition-all duration-200 hover:-translate-y-0.5 hover:from-sky-400 hover:to-cyan-300"
+                className="group rounded-xl bg-[#B4F72E] px-7 font-semibold text-[#050705] shadow-glow-lime transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#c6ff4d]"
               >
                 <a href="#projects">
                   Explore Projects
@@ -228,74 +128,103 @@ const HeroSection = () => {
                 variant="outline"
                 size="lg"
                 label="Download Resume"
-                className="rounded-xl border-slate-700/80 bg-[#0B1020]/85 px-6 text-slate-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/50 hover:bg-slate-900"
+                className="rounded-xl border-white/15 bg-[#0A0E0A]/90 px-6 text-zinc-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B4F72E]/50 hover:bg-[#0D130D] hover:text-[#B4F72E]"
               />
+
+              <Button
+                asChild
+                variant="ghost"
+                size="lg"
+                className="rounded-xl border border-white/10 px-5 text-zinc-300 transition-all duration-200 hover:border-[#B4F72E]/40 hover:bg-white/5 hover:text-white"
+              >
+                <a href="#contact">
+                  <Send className="h-4 w-4 text-[#B4F72E]" />
+                  Contact Me
+                </a>
+              </Button>
             </motion.div>
 
             {/* Social Links */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.92 }}
-              className="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-6"
+              transition={{ duration: 0.45, delay: 0.66 }}
+              className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6"
             >
               <a
                 href={profile.contact.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-[#0B1020]/90 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/50 hover:text-sky-300"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0A0E0A]/80 px-3.5 py-2 font-mono text-xs text-zinc-300 transition-colors hover:border-[#B4F72E]/45 hover:text-[#B4F72E]"
               >
-                <Github className="h-4 w-4" />
-                <span>GitHub</span>
+                <Github className="h-3.5 w-3.5" />
+                GitHub
               </a>
               <a
                 href={profile.contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-[#0B1020]/90 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-violet-300"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0A0E0A]/80 px-3.5 py-2 font-mono text-xs text-zinc-300 transition-colors hover:border-[#B4F72E]/45 hover:text-[#B4F72E]"
               >
-                <Linkedin className="h-4 w-4" />
-                <span>LinkedIn</span>
+                <Linkedin className="h-3.5 w-3.5" />
+                LinkedIn
               </a>
               <a
                 href={`mailto:${profile.contact.email}`}
-                aria-label="Email Kishore Sachin J G"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-[#0B1020]/90 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-cyan-400/50 hover:text-cyan-300"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0A0E0A]/80 px-3.5 py-2 font-mono text-xs text-zinc-300 transition-colors hover:border-[#B4F72E]/45 hover:text-[#B4F72E]"
               >
-                <Mail className="h-4 w-4" />
-                <span>Email</span>
+                <Mail className="h-3.5 w-3.5" />
+                {profile.contact.email}
               </a>
             </motion.div>
           </div>
 
-          {/* Right Column: Complementary 3D Intelligence Core */}
-          <motion.div
-            ref={visualWrapRef}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="relative z-10 lg:col-span-5"
+          {/* Technical Status Panel: Exact 4 Focus Areas */}
+          <motion.aside
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.45 }}
+            aria-label="Technical focus areas"
+            className="lg:col-span-4"
           >
-            {enable3D ? (
-              <ErrorBoundary fallback={<HeroVisualFallback />}>
-                <Suspense fallback={<HeroVisualFallback />}>
-                  <HeroCanvas3D />
-                </Suspense>
-              </ErrorBoundary>
-            ) : (
-              <HeroVisualFallback />
-            )}
-          </motion.div>
+            <div className="grid-card p-5 sm:p-6">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#B4F72E]">
+                  <Terminal className="h-3.5 w-3.5" />
+                  TECHNICAL_FOCUS
+                </span>
+                <span className="font-mono text-[10px] text-zinc-500">
+                  {profile.monogram}
+                </span>
+              </div>
+
+              <div className="mt-4 space-y-2.5">
+                {profile.focusAreas.map((area) => (
+                  <div
+                    key={area.code}
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-[#050705]/95 px-3.5 py-2.5 transition-colors hover:border-[#B4F72E]/40"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#B4F72E]" />
+                      <span className="font-mono text-xs font-medium tracking-wide text-zinc-100">
+                        {area.label}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[10px] text-zinc-500">
+                      {area.code}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.aside>
         </div>
 
-        {/* Scroll Prompt */}
         <div className="mt-12 flex justify-center lg:mt-16">
           <a
             href="#about"
             aria-label="Scroll to About section"
-            className="inline-flex flex-col items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-slate-500 transition-colors hover:text-sky-300"
+            className="inline-flex flex-col items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-500 transition-colors hover:text-[#B4F72E]"
           >
             <span>Scroll</span>
             <ChevronDown className="h-4 w-4 animate-bounce" />

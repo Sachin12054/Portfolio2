@@ -32,8 +32,10 @@ export interface Project {
   subtitle?: string;
   description: string;
   problem?: string;
+  solution?: string;
   howItWorks?: string;
   architectureSummary?: string;
+  developmentProcess?: string[];
   category: ProjectCategory;
   technologies: string[];
   highlights: string[];
@@ -68,24 +70,19 @@ export interface ExperienceItem {
   note?: string;
 }
 
-export interface SkillGroup {
+export interface EcosystemTechNode {
   id: string;
-  title: string;
-  subtitle: string;
-  iconName: 'code' | 'brain' | 'server' | 'database' | 'smartphone' | 'cloud';
-  skills: {
-    name: string;
-    context?: string;
-  }[];
+  name: string;
+  clusterId: 'ai-ml' | 'backend' | 'databases-cloud' | 'frontend-dev';
+  description: string;
+  relatedIds: string[];
+  x: number;
+  y: number;
 }
 
-export interface ArchiveRepository {
-  name: string;
-  description: string;
-  category: ProjectCategory;
-  language?: string;
+export interface EcosystemCluster {
+  id: 'ai-ml' | 'backend' | 'databases-cloud' | 'frontend-dev';
+  title: string;
+  subtitle: string;
   technologies: string[];
-  githubUrl: string;
-  featured?: boolean;
-  status: ProjectStatus;
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, FileText, Mail, ExternalLink } from 'lucide-react';
+import { Download, Eye, ExternalLink, FileText, Mail } from 'lucide-react';
 import { Button, ButtonProps } from '@/components/ui/button';
 import {
   Dialog,
@@ -25,23 +25,6 @@ const ResumeButton = ({
 }: ResumeButtonProps) => {
   const [dialogOpen, setDialogOpen] = useState(false);
 
-  if (profile.resume.available) {
-    return (
-      <Button asChild variant={variant} size={size} className={className}>
-        <a
-          href={profile.resume.url}
-          download={profile.resume.fileName}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Download Kishore Sachin J G Resume PDF"
-        >
-          <Download className="h-4 w-4" />
-          {label}
-        </a>
-      </Button>
-    );
-  }
-
   return (
     <>
       <Button
@@ -51,68 +34,119 @@ const ResumeButton = ({
         onClick={() => setDialogOpen(true)}
         className={className}
       >
-        <Download className="h-4 w-4" />
+        {profile.resume.available ? (
+          <Eye className="h-4 w-4" />
+        ) : (
+          <Download className="h-4 w-4" />
+        )}
         {label}
       </Button>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="border-slate-800 bg-[#0B1020] text-slate-100 sm:max-w-md">
+        <DialogContent className="border-white/15 bg-[#0A0E0A] text-zinc-100 sm:max-w-2xl">
           <DialogHeader>
-            <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
+            <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl border border-[#B4F72E]/35 bg-[#B4F72E]/10 text-[#B4F72E]">
               <FileText className="h-5 w-5" />
             </div>
-            <DialogTitle className="text-slate-50">
-              Resume PDF Configuration
+            <DialogTitle className="text-zinc-50">
+              {profile.resume.available
+                ? `Resume Preview — ${profile.name}`
+                : 'Resume PDF Configuration'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400">
-              The updated local resume PDF has not been attached to this build yet.
+            <DialogDescription className="text-zinc-400">
+              {profile.resume.available
+                ? `Preview or download ${profile.resume.fileName}.`
+                : 'The updated local resume PDF has not been attached to this build yet.'}
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-3 rounded-xl border border-slate-800 bg-[#070910] p-4 text-xs text-slate-300">
-            <p className="font-medium text-slate-200">For site owner setup:</p>
-            <p className="leading-relaxed text-slate-400">
-              Place your verified resume PDF at{' '}
-              <code className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-sky-300">
-                public{profile.resume.url}
-              </code>{' '}
-              and set{' '}
-              <code className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-sky-300">
-                profile.resume.available = true
-              </code>{' '}
-              in <code className="font-mono text-slate-300">src/data/profile.ts</code>.
-            </p>
-          </div>
+          {profile.resume.available ? (
+            <div className="space-y-4">
+              <div className="h-[380px] overflow-hidden rounded-xl border border-white/10 bg-[#050705]">
+                <iframe
+                  title={`${profile.name} Resume Preview`}
+                  src={profile.resume.url}
+                  className="h-full w-full"
+                />
+              </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Button
-              asChild
-              className="flex-1 bg-sky-500 text-slate-950 hover:bg-sky-400"
-            >
-              <a
-                href={`mailto:${profile.contact.email}?subject=${encodeURIComponent(
-                  'Resume Request — Kishore Sachin J G'
-                )}`}
-              >
-                <Mail className="h-4 w-4" />
-                Request via Email
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="border-slate-700 bg-slate-900/60 text-slate-200 hover:bg-slate-800"
-            >
-              <a
-                href={profile.contact.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <ExternalLink className="h-4 w-4" />
-                LinkedIn
-              </a>
-            </Button>
-          </div>
+              <div className="flex flex-wrap justify-end gap-3">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-white/15 bg-white/5 text-zinc-200 hover:bg-white/10"
+                >
+                  <a
+                    href={profile.resume.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Open in New Tab
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  className="bg-[#B4F72E] font-semibold text-[#050705] hover:bg-[#c6ff4d]"
+                >
+                  <a
+                    href={profile.resume.url}
+                    download={profile.resume.fileName}
+                  >
+                    <Download className="h-4 w-4" />
+                    Download PDF
+                  </a>
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="space-y-3 rounded-xl border border-white/10 bg-[#050705] p-4 text-xs text-zinc-300">
+                <p className="font-medium text-zinc-200">For site owner setup:</p>
+                <p className="leading-relaxed text-zinc-400">
+                  Place your verified resume PDF at{' '}
+                  <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[#B4F72E]">
+                    public{profile.resume.url}
+                  </code>{' '}
+                  and set{' '}
+                  <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[#B4F72E]">
+                    profile.resume.available = true
+                  </code>{' '}
+                  in <code className="font-mono text-zinc-300">src/data/profile.ts</code> to enable inline preview and one-click PDF download.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button
+                  asChild
+                  className="flex-1 bg-[#B4F72E] font-semibold text-[#050705] hover:bg-[#c6ff4d]"
+                >
+                  <a
+                    href={`mailto:${profile.contact.email}?subject=${encodeURIComponent(
+                      'Resume Request — Kishore Sachin J G'
+                    )}`}
+                  >
+                    <Mail className="h-4 w-4" />
+                    Request via Email
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-white/15 bg-white/5 text-zinc-200 hover:bg-white/10"
+                >
+                  <a
+                    href={profile.contact.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    LinkedIn
+                  </a>
+                </Button>
+              </div>
+            </>
+          )}
         </DialogContent>
       </Dialog>
     </>

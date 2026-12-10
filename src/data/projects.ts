@@ -2,41 +2,55 @@ import { Project } from '@/types/project';
 
 export const projects: Project[] = [
   {
-    id: 'finze',
-    title: 'Finze — AI Personal Finance Application',
-    slug: 'finze',
-    subtitle: 'Cross-Platform Expense Intelligence, Receipt Scanning & Budgets',
+    id: 'gene-copilot',
+    title: 'Gene Copilot AI',
+    slug: 'gene-copilot',
+    subtitle: 'Genomic Variant Interpretation, SHAP & RAG Platform',
     description:
-      'A cross-platform personal finance application designed to track transactions, categorize expenses with DistilBERT, scan receipts via OCR, and surface spending analytics.',
+      'An AI-powered genomic analysis platform for VCF-based variant processing, gene annotation, explainable pathogenicity prediction, and RAG-assisted interpretation.',
     problem:
-      'Manual expense logging is tedious and error-prone, making it hard for users to keep budgets, recurring bills, and financial goals organized across devices.',
+      'Interpreting raw genomic VCF files across hundreds of genes requires unifying variant parsing, predictive scoring, and explainable feature attributions.',
+    solution:
+      'Built an end-to-end VCF ingestion and scoring pipeline backed by PostgreSQL, combining ML/DL pathogenicity classifiers, SHAP attributions, and RAG context retrieval.',
     howItWorks:
-      'A React Native (Expo) TypeScript client authenticates users and syncs structured financial records with Firebase/Firestore, while a Flask backend service runs DistilBERT NLP categorization and OCR receipt parsing.',
+      'Ingests VCF variant records into PostgreSQL, executes ML/DL classification models with SHAP feature attributions, and surfaces variant context through FastAPI and RAG retrieval.',
     architectureSummary:
-      'React Native + Expo mobile UI connected to Firebase Auth/Firestore for real-time persistence and a Python/Flask ML service for DistilBERT transaction classification and receipt text extraction.',
-    category: 'mobile',
+      'FastAPI backend connected to PostgreSQL variant storage, Scikit-learn/deep learning pathogenicity models, SHAP explainability outputs, and RAG retrieval pipelines.',
+    developmentProcess: [
+      'Designed VCF parser and PostgreSQL schema for 2,168 variants across 530 genes.',
+      'Trained and evaluated ML/DL classification models using ROC-AUC and PR-AUC metrics.',
+      'Integrated SHAP feature attributions and a RAG retrieval layer behind FastAPI endpoints.',
+    ],
+    category: 'ai-ml',
     technologies: [
-      'React Native',
-      'Expo',
-      'TypeScript',
-      'Flask',
-      'Firebase',
-      'Firestore',
-      'DistilBERT',
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'Machine Learning',
+      'Deep Learning',
+      'SHAP',
+      'RAG',
     ],
     highlights: [
-      'Expense tracking with Firebase Authentication and Firestore real-time synchronization',
-      'AI-powered transaction categorization using DistilBERT',
-      'Receipt scanning workflow alongside budgets, financial goals, and recurring transactions',
-      'Interactive spending analytics paired with a dedicated Finze_Backend API service',
+      'End-to-end VCF genomic variant parsing and annotation workflow',
+      'Evaluated across 2,168 variants spanning 530 genes',
+      'Evaluation metrics: 0.7941 ROC-AUC, 0.8360 PR-AUC, 73.8% recall, 71.82% accuracy',
+      'SHAP feature importance explanations paired with RAG literature retrieval',
     ],
-    githubUrl: 'https://github.com/Sachin12054/Finze',
+    githubUrl: 'https://github.com/Sachin12054/Gene-Copilot',
     featured: true,
     priority: 1,
-    visualKind: 'finze-fintech',
+    visualKind: 'gene-copilot',
     status: 'Completed',
     year: '2025',
-    accent: 'emerald',
+    accent: 'cyan',
+    metrics: [
+      { label: 'Variants / Genes', value: '2,168 / 530', context: 'VCF dataset' },
+      { label: 'ROC-AUC / PR-AUC', value: '0.7941 / 0.8360', context: 'Eval split' },
+      { label: 'Recall / Accuracy', value: '73.8% / 71.82%', context: 'Eval split' },
+    ],
+    disclaimer:
+      'Project evaluation metrics from experimental datasets only; not a clinically validated diagnostic tool.',
   },
   {
     id: 'adaptive-llm-orchestrator',
@@ -47,10 +61,17 @@ export const projects: Project[] = [
       'An adaptive multi-model orchestration system that routes prompts across language models using contextual bandit policies to balance response quality and inference latency.',
     problem:
       'Static single-LLM routing either overpays latency on simple prompts or sacrifices answer quality on complex reasoning queries.',
+    solution:
+      'Implemented contextual bandit model selection (LinUCB and Thompson Sampling) over a 12-dimensional BGE-M3 semantic state representation.',
     howItWorks:
       'Encodes incoming prompts via BGE-M3 embeddings into a 12-dimensional state vector, evaluates candidate models hosted via Ollama using LinUCB and Thompson Sampling policies, and serves decisions through FastAPI and React + Vite.',
     architectureSummary:
       'FastAPI routing engine with 12-dimensional BGE-M3 state representation, LinUCB / Thompson Sampling bandit arms over Ollama model backends, and a React + Vite observability dashboard.',
+    developmentProcess: [
+      'Formulated a 12-dimensional prompt state representation anchored on BGE-M3 embeddings.',
+      'Implemented LinUCB and Thompson Sampling routing policies over local Ollama models.',
+      'Built FastAPI routing APIs, a React + Vite telemetry UI, and 269 automated tests.',
+    ],
     category: 'llm-genai',
     technologies: [
       'Python',
@@ -84,6 +105,97 @@ export const projects: Project[] = [
       'Reported scores and latency reductions come from controlled offline benchmark evaluations rather than live production traffic.',
   },
   {
+    id: 'finze',
+    title: 'Finze AI — Personal Finance Application',
+    slug: 'finze',
+    subtitle: 'Cross-Platform Expense Intelligence, Receipt Scanning & Budgets',
+    description:
+      'A cross-platform personal finance application designed to track transactions, categorize expenses with DistilBERT, scan receipts via OCR, and surface spending analytics.',
+    problem:
+      'Manual expense logging is tedious and error-prone, making it hard for users to keep budgets, recurring bills, and financial goals organized across devices.',
+    solution:
+      'Paired an Expo React Native mobile client and Firebase/Firestore sync with a Python/Flask NLP microservice for DistilBERT transaction categorization and OCR.',
+    howItWorks:
+      'A React Native (Expo) TypeScript client authenticates users and syncs structured financial records with Firebase/Firestore, while a Flask backend service runs DistilBERT NLP categorization and OCR receipt parsing.',
+    architectureSummary:
+      'React Native + Expo mobile UI connected to Firebase Auth/Firestore for real-time persistence and a Python/Flask ML service for DistilBERT transaction classification and receipt text extraction.',
+    developmentProcess: [
+      'Built cross-platform Expo React Native screens for budgets, goals, recurring entries, and analytics.',
+      'Connected Firebase Auth and Firestore for per-user real-time financial synchronization.',
+      'Integrated a Flask ML service running DistilBERT classification and receipt OCR extraction.',
+    ],
+    category: 'mobile',
+    technologies: [
+      'React Native',
+      'Expo',
+      'TypeScript',
+      'Flask',
+      'Firebase',
+      'Firestore',
+      'DistilBERT',
+    ],
+    highlights: [
+      'Expense tracking with Firebase Authentication and Firestore real-time synchronization',
+      'AI-powered transaction categorization using DistilBERT',
+      'Receipt scanning workflow alongside budgets, financial goals, and recurring transactions',
+      'Interactive spending analytics paired with a dedicated Finze_Backend API service',
+    ],
+    githubUrl: 'https://github.com/Sachin12054/Finze',
+    featured: true,
+    priority: 3,
+    visualKind: 'finze-fintech',
+    status: 'Completed',
+    year: '2025',
+    accent: 'emerald',
+  },
+  {
+    id: 'interviewsense-ai',
+    title: 'InterviewSense AI',
+    slug: 'interviewsense-ai',
+    subtitle: 'Speech Recognition & Acoustic Prosody Interview Analysis',
+    description:
+      'An AI-assisted interview analysis system combining Faster-Whisper transcription, acoustic signal extraction, and structured delivery feedback.',
+    problem:
+      'Mock interview tools often evaluate text transcripts in isolation while ignoring pacing, vocal stability, and prosodic delivery cues.',
+    solution:
+      'Unified PyAV media decoding, Faster-Whisper ASR, Praat-Parselmouth prosody metrics, and Wav2Vec2 embeddings inside a FastAPI + React 19 workflow.',
+    howItWorks:
+      'Decodes interview audio streams with PyAV, transcribes speech via Faster-Whisper, analyzes acoustic prosody with Praat-Parselmouth and Wav2Vec2, and renders feedback in React 19 via FastAPI.',
+    architectureSummary:
+      'React 19 frontend paired with a FastAPI inference service orchestrating PyAV media decoding, Faster-Whisper ASR, Praat-Parselmouth acoustic extraction, and Wav2Vec2 embeddings.',
+    developmentProcess: [
+      'Constructed media decoding and audio normalization with PyAV.',
+      'Wired Faster-Whisper transcription alongside Praat-Parselmouth and Wav2Vec2 acoustic scoring.',
+      'Validated end-to-end reliability with 90 backend tests, 5 HTTP tests, and 7 frontend tests.',
+    ],
+    category: 'llm-genai',
+    technologies: [
+      'React 19',
+      'FastAPI',
+      'Faster-Whisper',
+      'PyAV',
+      'Praat-Parselmouth',
+      'Wav2Vec2',
+    ],
+    highlights: [
+      'Media decoding and audio pipeline powered by PyAV and Faster-Whisper',
+      'Acoustic prosody and speech representation analysis with Praat-Parselmouth and Wav2Vec2',
+      'Verified by 90 backend tests, 5 HTTP integration tests, and 7 frontend tests',
+    ],
+    featured: true,
+    priority: 4,
+    visualKind: 'interviewsense-audio',
+    status: 'Completed',
+    year: '2025',
+    accent: 'sky',
+    metrics: [
+      { label: 'Backend Tests', value: '90', context: 'Audio & scoring' },
+      { label: 'HTTP Tests', value: '5', context: 'FastAPI routes' },
+      { label: 'Frontend Tests', value: '7', context: 'React 19 UI' },
+    ],
+    repoNote: 'Source repository link can be added once public visibility is configured.',
+  },
+  {
     id: 'dj-org',
     title: 'Relax — DJ Event & Booking Application',
     slug: 'dj-org',
@@ -92,6 +204,8 @@ export const projects: Project[] = [
       'Cross-platform DJ event and payment management application for booking lifecycles, client dues tracking, priority calendar planning, and PDF invoice generation.',
     problem:
       'Independent DJs and event organizers struggle to track multi-date bookings, pending client dues, and event invoices across mobile and web devices.',
+    solution:
+      'Engineered an Expo SDK 54 mobile & web app scoped per user via Firebase Auth and Firestore with native PDF invoice export.',
     howItWorks:
       'Built on React Native with Expo SDK 54 and Expo Router, scoping per-user event documents in Firestore behind Firebase Auth, with native PDF invoice export and share workflows.',
     architectureSummary:
@@ -113,8 +227,7 @@ export const projects: Project[] = [
       'Priority-aware calendar planning plus PDF invoice generation and native share support',
     ],
     githubUrl: 'https://github.com/Sachin12054/DJ_Org',
-    featured: true,
-    priority: 3,
+    featured: false,
     visualKind: 'dj-audio',
     status: 'Completed',
     year: '2024',
@@ -129,6 +242,8 @@ export const projects: Project[] = [
       'An engineering repository exploring structured AI workflow execution and modular agent coordination patterns.',
     problem:
       'Coordinating multi-step AI tasks cleanly requires modular boundaries between task routing, execution units, and state tracking.',
+    solution:
+      'Structured workflow stages into modular nodes inside the Sachin12054/AgenticGrid repository.',
     howItWorks:
       'Organizes workflow components into modular nodes inside the Sachin12054/AgenticGrid repository to structure automated execution steps.',
     architectureSummary:
@@ -141,96 +256,11 @@ export const projects: Project[] = [
       'Published and maintained in the Sachin12054/AgenticGrid repository',
     ],
     githubUrl: 'https://github.com/Sachin12054/AgenticGrid',
-    featured: true,
-    priority: 4,
+    featured: false,
     visualKind: 'agentic-grid',
     status: 'Completed',
     year: '2025',
     accent: 'violet',
-  },
-  {
-    id: 'gene-copilot',
-    title: 'Gene Copilot AI',
-    slug: 'gene-copilot',
-    subtitle: 'Genomic Variant Interpretation, SHAP & RAG Platform',
-    description:
-      'An AI-powered genomic analysis platform for VCF-based variant processing, gene annotation, explainable pathogenicity prediction, and RAG-assisted interpretation.',
-    problem:
-      'Interpreting raw genomic VCF files across hundreds of genes requires unifying variant parsing, predictive scoring, and explainable feature attributions.',
-    howItWorks:
-      'Ingests VCF variant records into PostgreSQL, executes ML/DL classification models with SHAP feature attributions, and surfaces variant context through FastAPI and RAG retrieval.',
-    architectureSummary:
-      'FastAPI backend connected to PostgreSQL variant storage, Scikit-learn/deep learning pathogenicity models, SHAP explainability outputs, and RAG retrieval pipelines.',
-    category: 'ai-ml',
-    technologies: [
-      'Python',
-      'FastAPI',
-      'PostgreSQL',
-      'Machine Learning',
-      'Deep Learning',
-      'SHAP',
-      'RAG',
-    ],
-    highlights: [
-      'End-to-end VCF genomic variant parsing and annotation workflow',
-      'Evaluated across 2,168 variants spanning 530 genes',
-      'Evaluation metrics: 0.7941 ROC-AUC, 0.8360 PR-AUC, 73.8% recall, 71.82% accuracy',
-      'SHAP feature importance explanations paired with RAG literature retrieval',
-    ],
-    githubUrl: 'https://github.com/Sachin12054/Gene-Copilot',
-    featured: true,
-    priority: 5,
-    visualKind: 'gene-copilot',
-    status: 'Completed',
-    year: '2025',
-    accent: 'cyan',
-    metrics: [
-      { label: 'Variants / Genes', value: '2,168 / 530', context: 'VCF dataset' },
-      { label: 'ROC-AUC / PR-AUC', value: '0.7941 / 0.8360', context: 'Eval split' },
-      { label: 'Recall / Accuracy', value: '73.8% / 71.82%', context: 'Eval split' },
-    ],
-    disclaimer:
-      'Project evaluation metrics from experimental datasets only; not a clinically validated diagnostic tool.',
-  },
-  {
-    id: 'interviewsense-ai',
-    title: 'InterviewSense AI',
-    slug: 'interviewsense-ai',
-    subtitle: 'Speech Recognition & Acoustic Prosody Interview Analysis',
-    description:
-      'An AI-assisted interview analysis system combining Faster-Whisper transcription, acoustic signal extraction, and structured delivery feedback.',
-    problem:
-      'Mock interview tools often evaluate text transcripts in isolation while ignoring pacing, vocal stability, and prosodic delivery cues.',
-    howItWorks:
-      'Decodes interview audio streams with PyAV, transcribes speech via Faster-Whisper, analyzes acoustic prosody with Praat-Parselmouth and Wav2Vec2, and renders feedback in React 19 via FastAPI.',
-    architectureSummary:
-      'React 19 frontend paired with a FastAPI inference service orchestrating PyAV media decoding, Faster-Whisper ASR, Praat-Parselmouth acoustic extraction, and Wav2Vec2 embeddings.',
-    category: 'llm-genai',
-    technologies: [
-      'React 19',
-      'FastAPI',
-      'Faster-Whisper',
-      'PyAV',
-      'Praat-Parselmouth',
-      'Wav2Vec2',
-    ],
-    highlights: [
-      'Media decoding and audio pipeline powered by PyAV and Faster-Whisper',
-      'Acoustic prosody and speech representation analysis with Praat-Parselmouth and Wav2Vec2',
-      'Verified by 90 backend tests, 5 HTTP integration tests, and 7 frontend tests',
-    ],
-    featured: true,
-    priority: 6,
-    visualKind: 'interviewsense-audio',
-    status: 'Completed',
-    year: '2025',
-    accent: 'sky',
-    metrics: [
-      { label: 'Backend Tests', value: '90', context: 'Audio & scoring' },
-      { label: 'HTTP Tests', value: '5', context: 'FastAPI routes' },
-      { label: 'Frontend Tests', value: '7', context: 'React 19 UI' },
-    ],
-    repoNote: 'Source repository link can be added once public visibility is configured.',
   },
   {
     id: 'ids-project',

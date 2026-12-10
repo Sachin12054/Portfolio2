@@ -2,10 +2,10 @@ import React from 'react';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
-import ExperienceSection from '@/components/ExperienceSection';
+import SkillsSection from '@/components/SkillsSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import OtherProjectsSection from '@/components/OtherProjectsSection';
-import SkillsSection from '@/components/SkillsSection';
+import ExperienceSection from '@/components/ExperienceSection';
 import EducationSection from '@/components/EducationSection';
 import BuildArchiveSection from '@/components/BuildArchiveSection';
 import ContactSection from '@/components/ContactSection';
@@ -20,17 +20,17 @@ import {
 const Index = () => {
   return (
     <SmoothScrollProvider>
-      <div className="min-h-screen bg-[#070910] text-[#F8FAFC] overflow-x-hidden">
+      <div className="min-h-screen bg-[#050705] text-[#F8FAFC] overflow-x-hidden">
         <DesktopCursorGlow />
         <ScrollProgressBar />
         <Navbar />
         <main>
           <HeroSection />
           <AboutSection />
-          <ExperienceSection />
+          <SkillsSection />
           <ProjectsSection />
           <OtherProjectsSection />
-          <SkillsSection />
+          <ExperienceSection />
           <EducationSection />
           <BuildArchiveSection />
           <ContactSection />

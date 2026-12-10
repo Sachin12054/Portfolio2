@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 226 39% 4%;
+    --background: 120 17% 2%;
     --foreground: 210 40% 98%;
-    --card: 221 39% 11%;
+    --card: 120 14% 5%;
     --card-foreground: 210 40% 98%;
-    --popover: 225 48% 8%;
+    --popover: 120 14% 5%;
     --popover-foreground: 210 40% 98%;
-    --primary: 199 95% 60%;
-    --primary-foreground: 226 39% 4%;
-    --secondary: 224 48% 9%;
+    --primary: 80 93% 57%;
+    --primary-foreground: 120 17% 3%;
+    --secondary: 120 10% 9%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 221 30% 14%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 258 90% 66%;
-    --accent-foreground: 210 40% 98%;
+    --muted: 120 8% 12%;
+    --muted-foreground: 215 16% 64%;
+    --accent: 80 93% 57%;
+    --accent-foreground: 120 17% 3%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 24% 17%;
-    --input: 217 24% 17%;
-    --ring: 199 95% 60%;
+    --border: 120 8% 14%;
+    --input: 120 8% 14%;
+    --ring: 80 93% 57%;
     --radius: 0.75rem;
   }
 
@@ -31,53 +31,60 @@
   }
 
   html {
+    scroll-behavior: smooth;
     color-scheme: dark;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply bg-[#070910] text-[#F8FAFC] font-sans antialiased overflow-x-hidden;
+    @apply bg-[#050705] text-[#F8FAFC] font-sans antialiased overflow-x-hidden;
     background-image:
-      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.09), transparent),
-      radial-gradient(ellipse 55% 40% at 90% 10%, rgba(139, 92, 246, 0.08), transparent);
+      radial-gradient(ellipse 75% 42% at 50% -10%, rgba(180, 247, 46, 0.08), transparent),
+      radial-gradient(ellipse 50% 35% at 88% 12%, rgba(34, 197, 94, 0.06), transparent);
   }
 }
 
 @layer components {
-  .glass-panel {
-    @apply rounded-2xl border border-slate-800/85 bg-[#0B1020]/75 backdrop-blur-xl shadow-card-elevated;
+  .grid-card {
+    @apply rounded-2xl border border-white/10 bg-[#0A0E0A]/85 backdrop-blur-md transition-all duration-300;
   }
 
-  .surface-card {
-    @apply rounded-2xl border border-slate-800/80 bg-[#0B1020]/80 backdrop-blur-md transition-colors duration-300;
-  }
-
-  .surface-card-hover {
-    @apply surface-card hover:border-sky-400/40 hover:bg-[#111827]/90;
+  .grid-card-hover {
+    @apply grid-card hover:border-[#B4F72E]/35 hover:bg-[#0D130D]/95;
   }
 
   .tech-pill {
-    @apply inline-flex items-center rounded-md border border-slate-700/75 bg-[#070910]/85 px-2.5 py-1 font-mono text-xs text-slate-300 transition-colors;
+    @apply inline-flex items-center rounded-md border border-white/10 bg-[#050705]/90 px-2.5 py-1 font-mono text-xs text-zinc-300 transition-colors hover:border-[#B4F72E]/30 hover:text-[#B4F72E];
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3.5 py-1 font-mono text-[11px] font-medium tracking-widest text-sky-300 uppercase;
+    @apply inline-flex items-center gap-2 rounded-full border border-[#B4F72E]/25 bg-[#B4F72E]/10 px-3.5 py-1 font-mono text-[11px] font-medium tracking-widest text-[#B4F72E] uppercase;
   }
 
   .section-heading {
-    @apply font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1];
+    @apply font-display text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08];
   }
 
-  .hero-name-gradient {
-    background-image: linear-gradient(105deg, #F8FAFC 0%, #7DD3FC 28%, #38BDF8 52%, #A78BFA 78%, #22D3EE 100%);
-    background-size: 220% 220%;
-    @apply bg-clip-text text-transparent animate-text-gradient;
+  .text-outline-lime {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #B4F72E;
+  }
+
+  .text-outline-white {
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(248, 250, 252, 0.55);
   }
 
   .subtle-grid-bg {
     background-image:
-      linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 
@@ -86,14 +93,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #070910;
+  background: #050705;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.45);
+  background: rgba(180, 247, 46, 0.45);
 }

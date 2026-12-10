@@ -9,14 +9,14 @@ export const experiences: ExperienceItem[] = [
     location: 'India',
     productName: 'AirSensAI Platform',
     summary:
-      'Contributing to backend API architecture, authentication, and telemetry persistence for the AirSensAI environmental monitoring platform.',
+      'Backend engineering and API reliability work for AirSensAI, handling sensor telemetry, AQI/environmental data endpoints, authentication, and transactional PostgreSQL persistence.',
     responsibilities: [
       'Developed and enhanced RESTful APIs using Django REST Framework for core platform workflows.',
-      'Implemented user management, device registration, location tracking, and environmental telemetry endpoints.',
-      'Configured JWT-based authentication and role-based API permissions to enforce access boundaries.',
-      'Integrated PostgreSQL for persistent relational storage of device state and telemetry records.',
-      'Improved telemetry ingestion workflows using transactional database operations.',
-      'Strengthened data integrity and prevented duplicate records during concurrent API requests.',
+      'Implemented user management, device registration, location tracking, and sensor telemetry / environmental AQI data endpoints.',
+      'Implemented JWT-based authentication and role-based API permissions for secure endpoint authorization.',
+      'Integrated PostgreSQL (backed by AWS RDS) for persistent relational application and telemetry storage.',
+      'Improved telemetry ingestion workflows using transactional database operations to protect data integrity and prevent duplicate records during concurrent requests.',
+      'Maintained API reliability through endpoint validation and structured error handling.',
     ],
     technologies: [
       'Python',
@@ -27,6 +27,6 @@ export const experiences: ExperienceItem[] = [
       'REST APIs',
       'AWS RDS',
     ],
-    note: 'AirSensAI engineering work was carried out as part of the ProDiSyn Innovations internship.',
+    note: 'AirSensAI platform work was performed as part of the ProDiSyn Innovations internship.',
   },
 ];

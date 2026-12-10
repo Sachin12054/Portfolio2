@@ -10,7 +10,7 @@ interface TiltCardProps {
 const TiltCard = ({
   children,
   className = '',
-  maxTilt = 7,
+  maxTilt = 5,
 }: TiltCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState(
@@ -37,7 +37,7 @@ const TiltCard = ({
     setTransform(
       `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
-      )}deg) scale3d(1.01, 1.01, 1.01)`
+      )}deg) scale3d(1.008, 1.008, 1.008)`
     );
     setSpot({ x: px * 100, y: py * 100, active: true });
   };
@@ -66,7 +66,7 @@ const TiltCard = ({
         className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
         style={{
           opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(circle at ${spot.x}% ${spot.y}%, rgba(56, 189, 248, 0.14), rgba(139, 92, 246, 0.05) 35%, transparent 65%)`,
+          background: `radial-gradient(circle at ${spot.x}% ${spot.y}%, rgba(180, 247, 46, 0.11), rgba(34, 197, 94, 0.04) 38%, transparent 68%)`,
         }}
       />
     </div>

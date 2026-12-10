@@ -23,7 +23,6 @@ interface GitHubApiRepo {
   description: string | null;
   language: string | null;
   html_url: string;
-  fork: boolean;
 }
 
 const BuildArchiveSection = () => {
@@ -36,7 +35,6 @@ const BuildArchiveSection = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
 
-  // Non-blocking public GitHub verification to enrich language/description/canonical URLs when accessible
   useEffect(() => {
     const controller = new AbortController();
 
@@ -76,7 +74,7 @@ const BuildArchiveSection = () => {
             })
         );
       } catch {
-        // Silently retain verified static inventory if offline or rate-limited
+        // Retain static verified inventory if offline or rate-limited
       }
     };
 
@@ -124,9 +122,9 @@ const BuildArchiveSection = () => {
   return (
     <section
       id="github-archive"
-      className="relative border-t border-slate-900/80 bg-[#070910] py-24 sm:py-28"
+      className="relative border-t border-white/10 bg-[#050705] py-24 sm:py-28"
     >
-      <div className="pointer-events-none absolute inset-0 subtle-grid-bg opacity-25" />
+      <div className="pointer-events-none absolute inset-0 subtle-grid-bg opacity-35" />
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -138,15 +136,15 @@ const BuildArchiveSection = () => {
           />
 
           <Reveal className="mb-12 flex flex-wrap items-center gap-3">
-            <span className="rounded-xl border border-slate-800 bg-[#0B1020] px-3.5 py-2 font-mono text-xs text-slate-300">
-              Verified Repositories:{' '}
-              <strong className="text-sky-300">{repositories.length}</strong>
+            <span className="rounded-xl border border-white/10 bg-[#0A0E0A] px-3.5 py-2 font-mono text-xs text-zinc-300">
+              Repositories:{' '}
+              <strong className="text-[#B4F72E]">{repositories.length}</strong>
             </span>
             <a
               href={profile.contact.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-sky-400/35 bg-sky-400/10 px-4 py-2 text-xs font-semibold text-sky-200 transition-colors hover:bg-sky-400/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#B4F72E]/35 bg-[#B4F72E]/10 px-4 py-2 text-xs font-semibold text-[#B4F72E] transition-colors hover:bg-[#B4F72E] hover:text-[#050705]"
             >
               <Github className="h-4 w-4" />
               github.com/{profile.contact.githubUsername}
@@ -155,24 +153,23 @@ const BuildArchiveSection = () => {
           </Reveal>
         </div>
 
-        {/* Search + Category Filters */}
         <Reveal className="mb-8 space-y-4">
           <div className="relative max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search repository name, language, or stack..."
               aria-label="Search GitHub archive repositories"
-              className="w-full rounded-xl border border-slate-800 bg-[#0B1020] py-2.5 pl-10 pr-10 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none focus:ring-1 focus:ring-sky-400/40"
+              className="w-full rounded-xl border border-white/10 bg-[#0A0E0A] py-2.5 pl-10 pr-10 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-[#B4F72E]/60 focus:outline-none focus:ring-1 focus:ring-[#B4F72E]/40"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear repository search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-400 hover:text-zinc-200"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -199,8 +196,8 @@ const BuildArchiveSection = () => {
                   className={cn(
                     'inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
                     isSelected
-                      ? 'border-sky-400/45 bg-sky-400/15 text-sky-200'
-                      : 'border-slate-800 bg-[#0B1020] text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                      ? 'border-[#B4F72E]/50 bg-[#B4F72E]/15 text-[#B4F72E]'
+                      : 'border-white/10 bg-[#0A0E0A] text-zinc-400 hover:border-white/25 hover:text-zinc-200'
                   )}
                 >
                   <span>{category.label}</span>
@@ -214,9 +211,9 @@ const BuildArchiveSection = () => {
         </Reveal>
 
         {filteredRepositories.length === 0 ? (
-          <div className="surface-card p-10 text-center">
-            <FolderGit2 className="mx-auto h-8 w-8 text-slate-500" />
-            <p className="mt-3 text-base font-medium text-slate-200">
+          <div className="grid-card p-10 text-center">
+            <FolderGit2 className="mx-auto h-8 w-8 text-zinc-500" />
+            <p className="mt-3 text-base font-medium text-zinc-200">
               No repositories match “{searchQuery}”
             </p>
             <button
@@ -225,7 +222,7 @@ const BuildArchiveSection = () => {
                 setSearchQuery('');
                 setActiveCategory('all');
               }}
-              className="mt-4 rounded-lg border border-sky-400/35 bg-sky-400/10 px-4 py-2 text-xs font-medium text-sky-300 hover:bg-sky-400/20"
+              className="mt-4 rounded-lg border border-[#B4F72E]/35 bg-[#B4F72E]/10 px-4 py-2 text-xs font-medium text-[#B4F72E] hover:bg-[#B4F72E]/20"
             >
               Reset Archive Filters
             </button>
@@ -246,40 +243,40 @@ const BuildArchiveSection = () => {
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.2 }}
                     whileHover={{ y: -3 }}
-                    className="surface-card-hover flex h-full flex-col justify-between p-5"
+                    className="grid-card-hover flex h-full flex-col justify-between p-5"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 font-mono text-xs text-sky-300">
+                        <div className="flex items-center gap-2 font-mono text-xs text-[#B4F72E]">
                           <Github className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate font-semibold text-slate-100">
+                          <span className="truncate font-semibold text-zinc-100">
                             {repo.name}
                           </span>
                         </div>
 
                         <div className="flex shrink-0 items-center gap-1.5">
                           {repo.featured && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 font-mono text-[10px] text-violet-300">
-                              <Star className="h-2.5 w-2.5" />
+                            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-200">
+                              <Star className="h-2.5 w-2.5 text-[#B4F72E]" />
                               Featured
                             </span>
                           )}
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#B4F72E]/25 bg-[#B4F72E]/10 px-2 py-0.5 font-mono text-[10px] text-[#B4F72E]">
                             <CheckCircle2 className="h-2.5 w-2.5" />
                             {repo.status}
                           </span>
                         </div>
                       </div>
 
-                      <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                      <p className="mt-3 text-sm leading-relaxed text-zinc-400">
                         {repo.description}
                       </p>
                     </div>
 
-                    <div className="mt-5 border-t border-slate-800/80 pt-4">
+                    <div className="mt-5 border-t border-white/10 pt-4">
                       <div className="mb-3 flex flex-wrap items-center gap-1.5">
                         {repo.language && (
-                          <span className="rounded-md border border-sky-400/30 bg-sky-400/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-300">
+                          <span className="rounded-md border border-[#B4F72E]/30 bg-[#B4F72E]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#B4F72E]">
                             {repo.language}
                           </span>
                         )}
@@ -291,14 +288,14 @@ const BuildArchiveSection = () => {
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                           {CATEGORY_LABELS[repo.category]}
                         </span>
                         <a
                           href={repo.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#070910] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-sky-300"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#050705] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-[#B4F72E] hover:text-[#B4F72E]"
                         >
                           Open Repository
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -315,7 +312,7 @@ const BuildArchiveSection = () => {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => !prev)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#0B1020] px-5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-400/45 hover:text-sky-300"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0A0E0A] px-5 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-[#B4F72E]/50 hover:text-[#B4F72E]"
                 >
                   {expanded
                     ? 'Show Compact Archive'

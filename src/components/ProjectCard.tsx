@@ -14,7 +14,7 @@ const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
 
   return (
     <article
-      className={`surface-card-hover flex h-full flex-col justify-between p-5 ${accent.border}`}
+      className={`grid-card-hover flex h-full flex-col justify-between p-5 ${accent.border}`}
     >
       <div>
         <div className="flex items-center justify-between gap-2">
@@ -23,20 +23,20 @@ const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
           >
             {CATEGORY_LABELS[project.category]}
           </span>
-          <span className="font-mono text-[11px] text-slate-400">
+          <span className="font-mono text-[11px] text-[#B4F72E]">
             {project.status}
           </span>
         </div>
 
-        <h3 className="mt-3 text-base font-semibold text-slate-100">
+        <h3 className="mt-3 text-base font-semibold text-zinc-100">
           {project.title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
           {project.description}
         </p>
       </div>
 
-      <div className="mt-4 border-t border-slate-800/80 pt-3">
+      <div className="mt-4 border-t border-white/10 pt-3">
         <div className="mb-3 flex flex-wrap gap-1.5">
           {project.technologies.slice(0, 4).map((tech) => (
             <span key={tech} className="tech-pill">
@@ -51,14 +51,14 @@ const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-300 hover:text-sky-200"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B4F72E] hover:underline"
             >
               <Github className="h-3.5 w-3.5" />
               GitHub
               <ArrowUpRight className="h-3 w-3" />
             </a>
           ) : (
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500">
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500">
               <Lock className="h-3 w-3" />
               Repo pending
             </span>
@@ -68,7 +68,7 @@ const ProjectCard = ({ project, onSelect }: ProjectCardProps) => {
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="text-xs font-medium text-slate-300 hover:text-white"
+              className="text-xs font-medium text-zinc-300 hover:text-[#B4F72E]"
             >
               Details
             </button>

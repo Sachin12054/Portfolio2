@@ -57,15 +57,10 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        surface: {
-          base: "#070910",
-          secondary: "#0B1020",
-          card: "#111827",
-        },
-        brand: {
-          sky: "#38BDF8",
-          violet: "#8B5CF6",
-          cyan: "#22D3EE",
+        limecore: {
+          DEFAULT: "#B4F72E",
+          soft: "#A3E635",
+          deep: "#16A34A",
         },
       },
       borderRadius: {
@@ -82,25 +77,19 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "mesh-shift": {
+        "ambient-drift": {
           "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
-          "50%": { transform: "translate3d(2%, -2%, 0) scale(1.04)" },
-        },
-        "text-gradient": {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
+          "50%": { transform: "translate3d(2%, -2%, 0) scale(1.05)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "mesh-shift": "mesh-shift 16s ease-in-out infinite",
-        "text-gradient": "text-gradient 8s ease-in-out infinite",
+        "ambient-drift": "ambient-drift 18s ease-in-out infinite",
       },
       boxShadow: {
-        "glow-sky": "0 0 36px -10px rgba(56, 189, 248, 0.35)",
-        "glow-violet": "0 0 36px -10px rgba(139, 92, 246, 0.35)",
-        "card-elevated": "0 24px 64px -28px rgba(0, 0, 0, 0.9)",
+        "glow-lime": "0 0 36px -10px rgba(180, 247, 46, 0.35)",
+        "card-dark": "0 24px 60px -28px rgba(0, 0, 0, 0.92)",
       },
     },
   },

@@ -1,21 +1,24 @@
 export const profile = {
   name: 'Kishore Sachin J G',
   upperName: 'KISHORE SACHIN J G',
-  heroNameLine1: 'KISHORE',
-  heroNameLine2: 'SACHIN J G',
+  heroLine1: 'KISHORE',
+  heroLine2Italic: 'SACHIN',
+  heroLine2Outline: 'J G',
   shortName: 'Kishore Sachin',
-  monogram: 'KS',
-  roles: [
-    'AI Engineer',
-    'Full-Stack Developer',
-    'Software Developer',
-  ],
-  identity: 'AI Engineer | Full-Stack Developer | Software Developer',
+  monogram: 'KSJG',
+  identity: 'AI Engineer / Full-Stack Developer',
   tagline: "Engineering Intelligence. Building What's Next.",
   heroIntro:
-    'Computer Science and Artificial Intelligence undergraduate focused on building intelligent applications, scalable backend systems and next-generation AI-powered products.',
+    'Computer Science and Artificial Intelligence undergraduate focused on building adaptive AI systems, scalable Python backends, and full-stack software products.',
+  availability: 'Coimbatore, India • B.Tech CSE (AI) 2027',
+  focusAreas: [
+    { label: 'AI / MACHINE LEARNING', code: '01' },
+    { label: 'BACKEND ENGINEERING', code: '02' },
+    { label: 'FULL-STACK DEVELOPMENT', code: '03' },
+    { label: 'LLM APPLICATIONS', code: '04' },
+  ],
   summary:
-    'Computer Science and Artificial Intelligence undergraduate with practical experience across Python backend engineering, applied machine learning, and full-stack application development. Focused on building reliable backend APIs, LLM-powered orchestration systems, and data-driven software by combining core computer science principles with modern AI tooling.',
+    'Computer Science and Artificial Intelligence undergraduate at Amrita Vishwa Vidyapeetham, Coimbatore (graduating 2027), with practical experience across Python backend engineering, applied machine learning, and full-stack development.',
   statement:
     'Software stands out when strong backend architecture, clean data modeling, and measurable AI systems reinforce one another.',
   education: {
@@ -24,6 +27,7 @@ export const profile = {
     school: 'Amrita School of AI',
     location: 'Coimbatore, India',
     period: '2023 – 2027',
+    graduationYear: '2027',
     coursework: [
       'Data Structures & Algorithms',
       'Operating Systems',
@@ -53,10 +57,9 @@ export const profile = {
 export const navItems = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Ecosystem' },
   { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
-  { id: 'github-archive', label: 'GitHub' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'github-archive', label: 'Archive' },
   { id: 'contact', label: 'Contact' },
 ] as const;

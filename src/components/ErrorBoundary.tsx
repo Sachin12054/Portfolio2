@@ -38,21 +38,21 @@ class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#070910] px-6 text-slate-100">
-          <div className="max-w-md rounded-2xl border border-slate-800 bg-[#0B1020] p-8 text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300">
+        <div className="flex min-h-screen items-center justify-center bg-[#050705] px-6 text-zinc-100">
+          <div className="max-w-md rounded-2xl border border-white/10 bg-[#0A0E0A] p-8 text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#B4F72E]/35 bg-[#B4F72E]/10 text-[#B4F72E]">
               <AlertTriangle className="h-6 w-6" />
             </div>
             <h1 className="text-xl font-semibold text-white">
               Something went wrong
             </h1>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-zinc-400">
               {this.state.errorMessage}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-sky-400/40 bg-sky-400/10 px-4 py-2 text-sm font-medium text-sky-300 transition-colors hover:bg-sky-400/20"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[#B4F72E]/40 bg-[#B4F72E]/10 px-4 py-2 text-sm font-medium text-[#B4F72E] transition-colors hover:bg-[#B4F72E]/20"
             >
               <RotateCcw className="h-4 w-4" />
               Reload Page
